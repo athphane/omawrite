@@ -21,9 +21,9 @@ int main(int argc, char *argv[]) {
     if (const std::optional<int> exitCode = Cli::handleArguments(argc, argv))
         return *exitCode;
 
+    QGuiApplication::setDesktopFileName(QStringLiteral("omawrite"));
     QApplication app(argc, argv);
     app.setApplicationName(QStringLiteral("omawrite"));
-    app.setDesktopFileName(QStringLiteral("omawrite"));
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral("omawrite")));
 
     QFontDatabase::addApplicationFont(QStringLiteral(":/fonts/IBMPlexMono-Regular.ttf"));

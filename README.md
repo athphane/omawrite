@@ -10,6 +10,12 @@ A dead-simple Markdown writing app built with Qt Quick and C++ that automaticall
 
 Install via the Omarchy Package Repository via the `omawrite` package. It's installed by default in new installations of Omarchy (from Quattro forward).
 
+To install from this checkout for your Linux account, install the build
+requirements below, `desktop-file-utils`, and `util-linux`, then run
+`./bin/install-user`. It installs the desktop entry, icon, and a launcher
+in `~/.local/bin`. With that directory on your PATH, `omawrite FILE`
+opens the editor and returns immediately to the shell.
+
 ## Command line
 
 `omawrite` opens an empty document and `omawrite FILE` opens a Markdown file.

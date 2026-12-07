@@ -1,0 +1,17 @@
+#!/bin/bash
+set -euo pipefail
+
+root="$(cd "$(dirname "$0")/.." && pwd)"
+data_dir="${XDG_DATA_HOME:-$HOME/.local/share}"
+editor="$HOME/.local/libexec/omawrite"
+
+"$root/bin/build"
+install -Dm755 "$root/build/omawrite" "$editor"
+install -Dm755 "$root/bin/omawrite" "$HOME/.local/bin/omawrite"
+install -Dm644 "$root/pkgbuild/omawrite.svg" "$data_dir/icons/hicolor/scalable/apps/omawrite.svg"
+
+# Quote the executable for the desktop entry's Exec field, including its
+# separate string-escaping layer. The session's PATH may omit ~/.local/bin.
+escaped_editor=$(printf '%s' "$editor" | sed 's/[%]/%%/g; s/["`$\\]/\\&/g; s/\\/\\\\/g')
+desktop-file-install --dir="$data_dir/applications" \
+    --set-key=Exec --set-value="\"$escaped_editor\" %f" "$root/pkgbuild/omawrite.desktop"

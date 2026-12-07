@@ -48,7 +48,7 @@ ApplicationWindow {
     property bool awaitingPendingSave: false
     property int lastWindowVisibility: Window.Windowed
 
-    onVisibilityChanged: {
+    onVisibilityChanged: function(visibility) {
         if (visibility !== Window.Hidden && visibility !== Window.Minimized)
             lastWindowVisibility = visibility;
     }
